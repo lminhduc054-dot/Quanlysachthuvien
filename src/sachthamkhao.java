@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class sachthamkhao extends sach {
@@ -7,13 +6,23 @@ public class sachthamkhao extends sach {
     public sachthamkhao() {
         super();
     }
+    
+    public void setthue(double thue) {
+        this.thue = thue;
+    }
+
+    public double getthue() {
+        return thue;
+    }
 
     @Override
+    public void nhapthongtinrieng(Scanner sc) {
+        System.out.print("Nhap thue: ");
+        setthue(sc.nextDouble());
+    }
+
     public void nhap(Scanner sc) {
         nhapThongTinChung(sc);
-
-        System.out.print("Nhap thue: ");
-        thue = Double.parseDouble(sc.nextLine());
     }
 
     @Override
@@ -23,7 +32,7 @@ public class sachthamkhao extends sach {
 
     @Override
     public void hienThiThongTin() {
-        System.out.println("\n--- SACH THAM KHAO ---");
+        System.out.println("\n Sach tham khao:  ");
         super.hienThiThongTin();
         System.out.println("Thue: " + thue);
         System.out.println("Thanh tien: " + tinhThanhTien());

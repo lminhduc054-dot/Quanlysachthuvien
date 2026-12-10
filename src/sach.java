@@ -1,4 +1,3 @@
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
@@ -10,14 +9,13 @@ public abstract class sach {
     protected int soluong;
     protected String nhaxuatban;
 
-    protected static final DateTimeFormatter DINH_DANG_NGAY =
-            DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    protected static final DateTimeFormatter dinhdangngay = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     public sach() {
     }
 
     public sach(String masach, LocalDate ngaynhap, double dongia,
-                int soluong, String nhaxuatban) {
+            int soluong, String nhaxuatban) {
         this.masach = masach;
         this.ngaynhap = ngaynhap;
         this.dongia = dongia;
@@ -25,40 +23,75 @@ public abstract class sach {
         this.nhaxuatban = nhaxuatban;
     }
 
-    protected void nhapThongTinChung(Scanner sc) {
-        System.out.print("Nhap ma sach: ");
-        masach = sc.nextLine();
-
-        System.out.print("Nhap ngay nhap (dd/MM/yyyy): ");
-        ngaynhap = LocalDate.parse(sc.nextLine(), DINH_DANG_NGAY);
-
-        System.out.print("Nhap don gia: ");
-        dongia = Double.parseDouble(sc.nextLine());
-
-        System.out.print("Nhap so luong: ");
-        soluong = Integer.parseInt(sc.nextLine());
-
-        System.out.print("Nhap nha xuat ban: ");
-        nhaxuatban = sc.nextLine();
+    public String getMasach() {
+        return masach;
     }
 
-    public void hienThiThongTin() {
-        System.out.println("Ma sach: " + masach);
-        System.out.println("Ngay nhap: " + ngaynhap.format(DINH_DANG_NGAY));
-        System.out.println("Don gia: " + dongia);
-        System.out.println("So luong: " + soluong);
-        System.out.println("Nha xuat ban: " + nhaxuatban);
+    public void setMasach(String masach) {
+        this.masach = masach;
     }
 
-    public String getNhaxuatban() {
-        return nhaxuatban;
+    public LocalDate getNgaynhap() {
+        return ngaynhap;
+    }
+
+    public void setNgaynhap(LocalDate ngaynhap) {
+        this.ngaynhap = ngaynhap;
     }
 
     public double getDongia() {
         return dongia;
     }
 
-    public abstract void nhap(Scanner sc);
+    public void setDongia(double dongia) {
+        this.dongia = dongia;
+    }
+
+    public int getSoluong() {
+        return soluong;
+    }
+
+    public void setSoluong(int soluong) {
+        this.soluong = soluong;
+    }
+
+    public String getNhaxuatban() {
+        return nhaxuatban;
+    }
+
+    public void setNhaxuatban(String nhaxuatban) {
+        this.nhaxuatban = nhaxuatban;
+    }
+
+    public abstract void nhapthongtinrieng(Scanner sc);
+
+    public void nhapThongTinChung(Scanner sc) {
+        sc.nextLine();
+        System.out.print("Nhap ma sach: ");
+        setMasach(sc.nextLine());
+
+        System.out.print("Nhap ngay nhap (dd/MM/yyyy): ");
+        setNgaynhap(LocalDate.parse(sc.nextLine(), dinhdangngay));
+
+        System.out.print("Nhap don gia: ");
+        setDongia(sc.nextDouble());
+
+        System.out.print("Nhap so luong: ");
+        setSoluong(sc.nextInt());
+
+        System.out.print("Nhap nha xuat ban: ");
+        setNhaxuatban(sc.nextLine());
+        sc.nextLine();
+        nhapthongtinrieng(sc);
+    }
+
+    public void hienThiThongTin() {
+        System.out.println("Ma sach: " + masach);
+        System.out.println("Ngay nhap: " + ngaynhap.format(dinhdangngay));
+        System.out.println("Don gia: " + dongia);
+        System.out.println("So luong: " + soluong);
+        System.out.println("Nha xuat ban: " + nhaxuatban);
+    }
 
     public abstract double tinhThanhTien();
 }

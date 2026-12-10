@@ -2,11 +2,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Test {
-
     static void nhapDanhSach(ArrayList<sach> ds, Scanner sc) {
         System.out.print("Nhap so luong sach can them: ");
         int n = sc.nextInt();
-
         for (int i = 0; i < n; i++) {
             System.out.println("\nNhap sach thu " + (i + 1));
             System.out.println("1. Sach giao khoa");
@@ -14,7 +12,6 @@ public class Test {
             System.out.print("Chon loai sach: ");
 
             int loai = sc.nextInt();
-
             sach s;
 
             if (loai == 1)
@@ -26,12 +23,12 @@ public class Test {
                 i--;
                 continue;
             }
-            s.nhap(sc);
+            s.nhapThongTinChung(sc);
             ds.add(s);
         }
     }
 
-    static void xuatDanhSach(ArrayList<sach> ds) {
+    public static void xuatDanhSach(ArrayList<sach> ds) {
         if (ds.isEmpty()) {
             System.out.println("Danh sach rong!");
             return;
@@ -43,21 +40,19 @@ public class Test {
         }
     }
 
-    static double tongThanhTienSGK(ArrayList<sach> ds) {
+    public static double tongThanhTienSGK(ArrayList<sach> ds) {
         double tong = 0;
 
         for (int i = 0; i < ds.size(); i++) {
             sach s = ds.get(i);
 
-            if (s instanceof sachgiaokhoa) {
+            if (s instanceof sachgiaokhoa)
                 tong += s.tinhThanhTien();
-            }
         }
-
         return tong;
     }
 
-    static double tongThanhTienSTK(ArrayList<sach> ds) {
+    public static double tongThanhTienSTK(ArrayList<sach> ds) {
         double tong = 0;
 
         for (int i = 0; i < ds.size(); i++) {
@@ -71,7 +66,7 @@ public class Test {
         return tong;
     }
 
-    static void trungBinhDonGiaSTK(ArrayList<sach> ds) {
+    public static void trungBinhDonGiaSTK(ArrayList<sach> ds) {
         double tongDonGia = 0;
         int dem = 0;
 
