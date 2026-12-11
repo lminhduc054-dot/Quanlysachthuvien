@@ -6,9 +6,12 @@ public class sachthamkhao extends sach {
     public sachthamkhao() {
         super();
     }
-    
+
     public void setthue(double thue) {
-        this.thue = thue;
+        if (thue < 0)
+            System.err.println("Thue phai ≥ 0");
+        else
+            this.thue = thue;
     }
 
     public double getthue() {
@@ -18,15 +21,11 @@ public class sachthamkhao extends sach {
     @Override
     public void nhapthongtinrieng(Scanner sc) {
         System.out.print("Nhap thue: ");
-        setthue(sc.nextDouble());
-    }
-
-    public void nhap(Scanner sc) {
-        nhapThongTinChung(sc);
+        setthue(Double.parseDouble(sc.nextLine()));
     }
 
     @Override
-    public double tinhThanhTien() {
+    public double tinhthanhtien() {
         return soluong * dongia + thue;
     }
 
@@ -35,6 +34,7 @@ public class sachthamkhao extends sach {
         System.out.println("\n Sach tham khao:  ");
         super.hienThiThongTin();
         System.out.println("Thue: " + thue);
-        System.out.println("Thanh tien: " + tinhThanhTien());
+        System.out.println("Thanh tien: \n" + tinhthanhtien());
+        System.out.println("\n");
     }
 }

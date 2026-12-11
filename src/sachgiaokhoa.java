@@ -28,12 +28,8 @@ public class sachgiaokhoa extends sach {
         }
     }
 
-    public void nhap(Scanner sc) {
-        nhapThongTinChung(sc);
-    }
-
     @Override
-    public double tinhThanhTien() {
+    public double tinhthanhtien() {
         if (tinhtrang.equalsIgnoreCase("moi"))
             return soluong * dongia;
         return soluong * dongia * 0.5;
@@ -44,6 +40,7 @@ public class sachgiaokhoa extends sach {
         System.out.println("\nSach giao khoa");
         super.hienThiThongTin();
         System.out.println("Tinh trang: " + tinhtrang);
-        System.out.println("Thanh tien: " + tinhThanhTien());
+        System.out.println("Thanh tien: " + tinhthanhtien());
+        System.out.println("\n");
     }
 }

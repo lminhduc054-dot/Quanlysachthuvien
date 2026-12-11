@@ -2,12 +2,13 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
-public abstract class sach {
+public abstract class sach implements Ithanhtien{
     protected String masach;
     protected LocalDate ngaynhap;
     protected double dongia;
     protected int soluong;
     protected String nhaxuatban;
+    protected String tinhtrang;
 
     protected static final DateTimeFormatter dinhdangngay = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -15,58 +16,65 @@ public abstract class sach {
     }
 
     public sach(String masach, LocalDate ngaynhap, double dongia,
-            int soluong, String nhaxuatban) {
+            int soluong, String nhaxuatban, String tinhtrang) {
         this.masach = masach;
         this.ngaynhap = ngaynhap;
         this.dongia = dongia;
         this.soluong = soluong;
         this.nhaxuatban = nhaxuatban;
-    }
-
-    public String getMasach() {
-        return masach;
+        this.tinhtrang = tinhtrang;
     }
 
     public void setMasach(String masach) {
         this.masach = masach;
     }
 
+    public String getMasach() {
+        return masach;
+    }
+
+    public void setNgaynhap(LocalDate ngaynhap) {
+        if (ngaynhap.isAfter(LocalDate.now()))
+            throw new IllegalArgumentException("Ngay nhap khong duoc sau ngay hien tai");
+        else
+            this.ngaynhap = ngaynhap;
+    }
+
     public LocalDate getNgaynhap() {
         return ngaynhap;
     }
 
-    public void setNgaynhap(LocalDate ngaynhap) {
-        this.ngaynhap = ngaynhap;
+    public void setDongia(double dongia) {
+        if (dongia <= 0)
+            System.err.println("Don gia phai ≥ 0");
+        else
+            this.dongia = dongia;
     }
 
     public double getDongia() {
         return dongia;
     }
 
-    public void setDongia(double dongia) {
-        this.dongia = dongia;
+    public void setSoluong(int soluong) {
+        if (soluong <= 0)
+            System.err.println("So luong phai ≥ 0");
+        else
+            this.soluong = soluong;
     }
 
     public int getSoluong() {
         return soluong;
     }
 
-    public void setSoluong(int soluong) {
-        this.soluong = soluong;
+    public void setNhaxuatban(String nhaxuatban) {
+        this.nhaxuatban = nhaxuatban;
     }
 
     public String getNhaxuatban() {
         return nhaxuatban;
     }
 
-    public void setNhaxuatban(String nhaxuatban) {
-        this.nhaxuatban = nhaxuatban;
-    }
-
-    public abstract void nhapthongtinrieng(Scanner sc);
-
-    public void nhapThongTinChung(Scanner sc) {
-        sc.nextLine();
+    public void nhapThongTin(Scanner sc) {
         System.out.print("Nhap ma sach: ");
         setMasach(sc.nextLine());
 
@@ -74,16 +82,18 @@ public abstract class sach {
         setNgaynhap(LocalDate.parse(sc.nextLine(), dinhdangngay));
 
         System.out.print("Nhap don gia: ");
-        setDongia(sc.nextDouble());
+        setDongia(Double.parseDouble(sc.nextLine()));
 
         System.out.print("Nhap so luong: ");
-        setSoluong(sc.nextInt());
+        setSoluong(Integer.parseInt(sc.nextLine()));
 
         System.out.print("Nhap nha xuat ban: ");
         setNhaxuatban(sc.nextLine());
-        sc.nextLine();
+
         nhapthongtinrieng(sc);
     }
+
+    public abstract void nhapthongtinrieng(Scanner sc);
 
     public void hienThiThongTin() {
         System.out.println("Ma sach: " + masach);
@@ -92,6 +102,4 @@ public abstract class sach {
         System.out.println("So luong: " + soluong);
         System.out.println("Nha xuat ban: " + nhaxuatban);
     }
-
-    public abstract double tinhThanhTien();
 }
