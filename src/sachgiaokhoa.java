@@ -16,8 +16,8 @@ public class sachgiaokhoa extends sach {
     }
 
     @Override
-    public void nhapthongtinrieng(Scanner sc) {
-
+    public void nhapthongtin(Scanner sc) {
+        super.nhapthongtin(sc);
         while (true) {
             System.out.print("Nhap tinh trang (moi/cu): ");
             settinhtrang(sc.nextLine());

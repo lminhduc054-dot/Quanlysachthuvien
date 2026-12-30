@@ -74,7 +74,7 @@ public abstract class sach implements Ithanhtien{
         return nhaxuatban;
     }
 
-    public void nhapThongTin(Scanner sc) {
+    public void nhapthongtin(Scanner sc) {
         System.out.print("Nhap ma sach: ");
         setMasach(sc.nextLine());
 
@@ -90,10 +90,7 @@ public abstract class sach implements Ithanhtien{
         System.out.print("Nhap nha xuat ban: ");
         setNhaxuatban(sc.nextLine());
 
-        nhapthongtinrieng(sc);
     }
-
-    public abstract void nhapthongtinrieng(Scanner sc);
 
     public void hienThiThongTin() {
         System.out.println("Ma sach: " + masach);

@@ -19,8 +19,9 @@ public class sachthamkhao extends sach {
     }
 
     @Override
-    public void nhapthongtinrieng(Scanner sc) {
-        System.out.print("Nhap thue: ");
+    public void nhapthongtin(Scanner sc) {
+        super.nhapthongtin(sc);
+        System.out.println("Nhap thue: ");
         setthue(Double.parseDouble(sc.nextLine()));
     }
 
